@@ -1,0 +1,32 @@
+class Solution {
+    public int[] assignTasks(int[] servers, int[] tasks) {
+        int n = servers.length, m = tasks.length;
+        Queue<int[]> busy = new PriorityQueue<>(Comparator.comparingInt(e -> e[1])), idle = new PriorityQueue<>((a, b) -> {
+            if (a[1] != b[1]) {
+                return Integer.compare(a[1], b[1]);
+            }
+            return Integer.compare(a[0], b[0]);
+        });
+        for (int i = 0; i < n; i++) {
+            idle.offer(new int[] {i, servers[i]});
+        }
+        int[] result = new int[m];
+        for (int i = 0, time = 0; i < m; i++) {
+            time = Math.max(time, i);
+            while (!busy.isEmpty() && busy.peek()[1] <= time) {
+                int serverId = busy.poll()[0];
+                idle.offer(new int[] {serverId, servers[serverId]});
+            }
+            if (idle.isEmpty()) {
+                time = busy.peek()[1];
+                while (!busy.isEmpty() && busy.peek()[1] <= time) {
+                    int serverId = busy.poll()[0];
+                    idle.offer(new int[] {serverId, servers[serverId]});
+                }
+            }
+            result[i] = idle.poll()[0];
+            busy.offer(new int[] {result[i], time + tasks[i]});
+        }
+        return result;
+    }
+}

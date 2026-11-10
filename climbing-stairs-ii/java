@@ -1,0 +1,12 @@
+class Solution {
+    public int climbStairs(int n, int[] costs) {
+        int min1 = 0, min2 = 0, min3 = 0;
+        for (int i = 0; i < n; i++) {
+            int min4 = costs[i] + Math.min(min3 + 1, Math.min(min2 + 4, min1 + 9));
+            min1 = min2;
+            min2 = min3;
+            min3 = min4;
+        }
+        return min3;
+    }
+}

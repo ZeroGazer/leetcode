@@ -1,26 +1,25 @@
 class ProductOfNumbers {
 
-    private List<Integer> list = new ArrayList<>();
+    private List<Long> prefixProduct = new ArrayList<>();
 
     public ProductOfNumbers() {
-        list.add(1);
+        prefixProduct.add(1L);
     }
     
     public void add(int num) {
         if (num == 0) {
-            list.clear();
-            list.add(1);
+            prefixProduct.clear();
+            prefixProduct.add(1L);
         } else {
-            list.add(list.getLast() * num);
+            prefixProduct.add(prefixProduct.getLast() * num);
         }
     }
     
     public int getProduct(int k) {
-        if (list.size() <= k) {
+        if (k >= prefixProduct.size()) {
             return 0;
-        } else {
-            return list.getLast() / list.get(list.size() - 1 - k);
         }
+        return (int) (prefixProduct.getLast() / prefixProduct.get(prefixProduct.size() - k - 1));
     }
 }
 
